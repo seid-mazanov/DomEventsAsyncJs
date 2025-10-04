@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kalkulyator</title>
+  <style>
+    body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; background:#f0f0f0; }
+    .calc { background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,.2); }
+    .screen { width: 100%; height:40px; font-size:20px; margin-bottom:10px; text-align:right; padding:5px; }
+    .buttons { display:grid; grid-template-columns: repeat(4, 60px); gap:10px; }
+    button { height:60px; font-size:20px; cursor:pointer; border:none; border-radius:6px; background:#ddd; }
+    button:hover { background:#ccc; }
+    .op { background:#f9a825; color:#fff; }
+    .equal { grid-column:span 2; background:#43a047; color:#fff; }
+    .clear { background:#e53935; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="screen" class="screen" disabled value="0">
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button>/</button>
+      <button>*</button>
+      <button>-</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="op">+</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="equal">=</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>0</button>
+    </div>
+  </div>
+
+  <script>
+    const screen = document.getElementById('screen');
+    const buttons = document.querySelectorAll('button');
+    let expr = "";
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.textContent;
+
+        if (val === "C") { // təmizlə
+          expr = "";
+          screen.value = "0";
+        } 
+        else if (val === "=") { // hesabla
+          try {
+            expr = eval(expr).toString();
+            screen.value = expr;
+          } catch {
+            screen.value = "Error";
+            expr = "";
+          }
+        } 
+        else { // rəqəm və ya operator əlavə et
+          expr += val;
+          screen.value = expr;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
